@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Galería de trabajos · Automatización</title>
+<style>
+:root{--bg:#0b1b2b;--card:#12304a;--ink:#f2f7fb;--mute:#9fb6c8;--acc:#4fd1b5;--gold:#f4b860}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+background:radial-gradient(1200px 600px at 50% -10%,#1b4468 0,var(--bg) 60%) fixed}
+header{max-width:960px;margin:0 auto;padding:36px 20px 8px}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 6px}
+h1 span{color:var(--acc)}
+p.sub{margin:0;color:var(--mute);font-size:1rem}
+main{max-width:960px;margin:0 auto;padding:20px;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+a.card{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;
+background:linear-gradient(160deg,#17405f,var(--card));border:1px solid #2b5a7d;border-radius:20px;padding:20px 16px 22px;
+box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 14px 30px rgba(0,0,0,.45);outline:none}
+a.card:active{transform:scale(.98)}
+.tag{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.name{font-size:1.15rem;font-weight:700;margin-top:10px}
+.art{width:150px;height:150px;margin:12px 0 4px}
+.go{margin-top:14px;padding:10px 20px;border-radius:999px;background:var(--gold);color:#2a1d05;font-weight:700;font-size:.95rem}
+footer{max-width:960px;margin:0 auto;padding:10px 20px 40px;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Galería de <span>trabajos</span></h1>
+<p class="sub">Automatización · Toca un botón para abrir el trabajo del alumno.</p>
+</header>
+<main id="grid"></main>
+<footer>Más trabajos próximamente.</footer>
+<script>
+// Para añadir un alumno, copiar una línea en esta lista.
+var TRABAJOS=[
+ {tipo:"Escape Room",alumno:"Raúl Guerrero Ramos",url:"1-index.html",dibujo:"escape"}
+];
+var ART={
+ escape:'<svg viewBox="0 0 160 160" role="img" aria-label="Candado, llave y reloj">'+
+ '<circle cx="80" cy="80" r="74" fill="#0d2740" stroke="#4fd1b5" stroke-width="3"/>'+
+ '<circle cx="80" cy="80" r="62" fill="none" stroke="#2b5a7d" stroke-width="2" stroke-dasharray="3 6"/>'+
+ '<path d="M58 78V62a22 22 0 0 1 44 0v16" fill="none" stroke="#cfd9e2" stroke-width="9" stroke-linecap="round"/>'+
+ '<rect x="46" y="76" width="68" height="52" rx="10" fill="#f4b860"/>'+
+ '<circle cx="80" cy="97" r="8" fill="#2a1d05"/><rect x="77" y="100" width="6" height="16" rx="3" fill="#2a1d05"/>'+
+ '<g transform="translate(118 36)"><circle r="17" fill="#12304a" stroke="#4fd1b5" stroke-width="3"/>'+
+ '<path d="M0-9V0l7 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>'+
+ '<g transform="translate(30 128) rotate(-35)"><circle r="9" fill="none" stroke="#4fd1b5" stroke-width="4"/>'+
+ '<rect x="8" y="-2.5" width="30" height="5" rx="2" fill="#4fd1b5"/><rect x="28" y="2" width="4" height="9" fill="#4fd1b5"/><rect x="35" y="2" width="4" height="7" fill="#4fd1b5"/></g>'+
+ '</svg>'
+};
+var g=document.getElementById("grid");
+TRABAJOS.forEach(function(t){
+ var a=document.createElement("a");a.className="card";a.href=t.url;
+ var tag=document.createElement("div");tag.className="tag";tag.textContent=t.tipo;
+ var art=document.createElement("div");art.className="art";art.innerHTML=ART[t.dibujo]||"";
+ var n=document.createElement("div");n.className="name";n.textContent=t.alumno;
+ var go=document.createElement("div");go.className="go";go.textContent="Abrir";
+ a.appendChild(tag);a.appendChild(art);a.appendChild(n);a.appendChild(go);g.appendChild(a);
+});
+</script>
+</body>
+</html>
